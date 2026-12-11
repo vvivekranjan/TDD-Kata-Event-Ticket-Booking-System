@@ -22,9 +22,10 @@ describe('parseEnv', () => {
     });
   });
 
-  it('coerces PORT and accepts optional admin credentials', () => {
+  it('coerces PORT and accepts optional admin credentials and postgres:// scheme', () => {
     const parsed = parseEnv({
       ...validEnv,
+      DATABASE_URL: 'postgres://postgres:postgres@localhost:5432/ticket_booking_test',
       NODE_ENV: 'production',
       PORT: '8080',
       JWT_EXPIRES_IN: '1d',
