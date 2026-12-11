@@ -12,6 +12,18 @@ export interface EventSearchFilters {
   maxPriceCents?: number;
 }
 
+export interface CreateEventPayload {
+  code: string;
+  name: string;
+  venue: string;
+  category: EventCategory;
+  startsAt: string;
+  ticketPriceCents: number;
+  seatsAvailable: number;
+}
+
+export type UpdateEventPayload = Partial<Omit<CreateEventPayload, 'seatsAvailable'>>;
+
 export function listEventsApi(): Promise<EventDto[]> {
   return apiRequest<EventDto[]>('/api/events');
 }
@@ -33,4 +45,31 @@ export function searchEventsApi(filters: EventSearchFilters): Promise<EventDto[]
   }
 
   return apiRequest<EventDto[]>(`/api/events/search?${qs}`);
+}
+
+export function createEventApi(payload: CreateEventPayload): Promise<EventDto> {
+  return apiRequest<EventDto>('/api/events', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
+export function updateEventApi(eventId: string, payload: UpdateEventPayload): Promise<EventDto> {
+  return apiRequest<EventDto>(`/api/events/${eventId}`, {
+    method: 'PUT',
+    body: payload,
+  });
+}
+
+export async function deleteEventApi(eventId: string): Promise<void> {
+  await apiRequest<unknown>(`/api/events/${eventId}`, {
+    method: 'DELETE',
+  });
+}
+
+export function addSeatsApi(eventId: string, seats: number): Promise<EventDto> {
+  return apiRequest<EventDto>(`/api/events/${eventId}/add-seats`, {
+    method: 'POST',
+    body: { seats },
+  });
 }

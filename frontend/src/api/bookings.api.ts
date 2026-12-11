@@ -7,3 +7,13 @@ export function bookEventApi(eventId: string, tickets: number): Promise<BookingD
     body: { tickets },
   });
 }
+
+export function getMyBookingsApi(): Promise<BookingDto[]> {
+  return apiRequest<BookingDto[]>('/api/bookings/me');
+}
+
+export function cancelBookingApi(bookingId: string): Promise<BookingDto> {
+  return apiRequest<BookingDto>(`/api/bookings/${bookingId}/cancel`, {
+    method: 'POST',
+  });
+}
