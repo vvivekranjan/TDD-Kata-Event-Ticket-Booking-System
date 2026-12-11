@@ -1,9 +1,21 @@
 import request from 'supertest';
 import { createApp } from '../../src/app';
+import { TEST_JWT_EXPIRES_IN, TEST_JWT_SECRET } from '../helpers/auth';
+import { createTestPrismaClient } from '../helpers/db';
 
 describe('Health endpoint and core app middleware', () => {
   const frontendUrl = 'http://localhost:5173';
-  const app = createApp({ frontendUrl });
+  const prisma = createTestPrismaClient();
+  const app = createApp({
+    frontendUrl,
+    prisma,
+    jwtSecret: TEST_JWT_SECRET,
+    jwtExpiresIn: TEST_JWT_EXPIRES_IN,
+  });
+
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
 
   it('GET /api/health returns 200 { status: "ok" }', async () => {
     const res = await request(app).get('/api/health');
