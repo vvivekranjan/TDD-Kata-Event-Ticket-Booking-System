@@ -18,10 +18,6 @@ export function authenticate(jwtSecret: string) {
     }
 
     const token = authHeader.slice('Bearer '.length).trim();
-    if (!token) {
-      next(new UnauthorizedError('Authentication required'));
-      return;
-    }
 
     try {
       const decoded = jwt.verify(token, jwtSecret);
@@ -40,4 +36,12 @@ export function authenticate(jwtSecret: string) {
       next(new UnauthorizedError('Invalid or expired token'));
     }
   };
+}
+
+/** Extracts the authenticated user's id from req or throws UnauthorizedError. */
+export function getAuthenticatedUserId(req: Request): string {
+  if (!req.user) {
+    throw new UnauthorizedError('Authentication required');
+  }
+  return req.user.id;
 }

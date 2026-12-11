@@ -1,4 +1,5 @@
-import { NextFunction, Request, Response } from 'express';
+import { Request, Response } from 'express';
+import { asyncHandler } from '../../middleware/asyncHandler';
 import {
   AddSeatsInput,
   CreateEventInput,
@@ -11,61 +12,37 @@ import { EventsService } from './events.service';
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
-  listUpcoming = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const events = await this.eventsService.listUpcoming();
-      res.status(200).json(events);
-    } catch (err) {
-      next(err);
-    }
-  };
+  listUpcoming = asyncHandler(async (_req: Request, res: Response): Promise<void> => {
+    const events = await this.eventsService.listUpcoming();
+    res.status(200).json(events);
+  });
 
-  search = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const events = await this.eventsService.search(req.validatedQuery as SearchEventsQuery);
-      res.status(200).json(events);
-    } catch (err) {
-      next(err);
-    }
-  };
+  search = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+    const events = await this.eventsService.search(req.validatedQuery as SearchEventsQuery);
+    res.status(200).json(events);
+  });
 
-  create = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const event = await this.eventsService.create(req.body as CreateEventInput);
-      res.status(201).json(event);
-    } catch (err) {
-      next(err);
-    }
-  };
+  create = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+    const event = await this.eventsService.create(req.body as CreateEventInput);
+    res.status(201).json(event);
+  });
 
-  update = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const event = await this.eventsService.update(
-        String(req.params.id),
-        req.body as UpdateEventInput,
-      );
-      res.status(200).json(event);
-    } catch (err) {
-      next(err);
-    }
-  };
+  update = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+    const event = await this.eventsService.update(
+      String(req.params.id),
+      req.body as UpdateEventInput,
+    );
+    res.status(200).json(event);
+  });
 
-  remove = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      await this.eventsService.remove(String(req.params.id));
-      res.status(204).send();
-    } catch (err) {
-      next(err);
-    }
-  };
+  remove = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+    await this.eventsService.remove(String(req.params.id));
+    res.status(204).send();
+  });
 
-  addSeats = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const { seats } = req.body as AddSeatsInput;
-      const event = await this.eventsService.addSeats(String(req.params.id), seats);
-      res.status(200).json(event);
-    } catch (err) {
-      next(err);
-    }
-  };
+  addSeats = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+    const { seats } = req.body as AddSeatsInput;
+    const event = await this.eventsService.addSeats(String(req.params.id), seats);
+    res.status(200).json(event);
+  });
 }

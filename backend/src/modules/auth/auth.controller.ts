@@ -1,4 +1,5 @@
-import { NextFunction, Request, Response } from 'express';
+import { Request, Response } from 'express';
+import { asyncHandler } from '../../middleware/asyncHandler';
 import { LoginInput, RegisterInput } from './auth.schemas';
 import { AuthService } from './auth.service';
 
@@ -6,21 +7,13 @@ import { AuthService } from './auth.service';
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const result = await this.authService.register(req.body as RegisterInput);
-      res.status(201).json(result);
-    } catch (err) {
-      next(err);
-    }
-  };
+  register = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+    const result = await this.authService.register(req.body as RegisterInput);
+    res.status(201).json(result);
+  });
 
-  login = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const result = await this.authService.login(req.body as LoginInput);
-      res.status(200).json(result);
-    } catch (err) {
-      next(err);
-    }
-  };
+  login = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+    const result = await this.authService.login(req.body as LoginInput);
+    res.status(200).json(result);
+  });
 }
