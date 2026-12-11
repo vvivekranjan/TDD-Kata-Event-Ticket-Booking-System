@@ -1,10 +1,12 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from './App';
+import { render } from '@testing-library/react';
 
 describe('App', () => {
-  it('renders the application heading', () => {
+  it('renders login page when unauthenticated', () => {
+    window.history.pushState({}, '', '/login');
     render(<App />);
-    expect(screen.getByRole('heading', { name: /ticket booking system/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /sign in to tickethub/i })).toBeInTheDocument();
   });
 });
