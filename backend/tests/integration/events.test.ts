@@ -288,6 +288,20 @@ describe('Events endpoints (/api/events)', () => {
       expect(byPriceBounds.status).toBe(200);
       expect(byPriceBounds.body.map((e: { id: string }) => e.id)).toEqual([jazz.id, derby.id]);
 
+      const byMinPriceOnly = await request(app)
+        .get('/api/events/search')
+        .query({ minPrice: '3000' })
+        .set(authHeader(user));
+      expect(byMinPriceOnly.status).toBe(200);
+      expect(byMinPriceOnly.body.map((e: { id: string }) => e.id)).toEqual([tech.id, derby.id]);
+
+      const byMaxPriceOnly = await request(app)
+        .get('/api/events/search')
+        .query({ maxPrice: '2000' })
+        .set(authHeader(user));
+      expect(byMaxPriceOnly.status).toBe(200);
+      expect(byMaxPriceOnly.body.map((e: { id: string }) => e.id)).toEqual([jazz.id]);
+
       // Combined filters
       const combined = await request(app)
         .get('/api/events/search')

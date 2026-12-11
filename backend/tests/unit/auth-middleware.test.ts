@@ -1,7 +1,7 @@
-import express from 'express';
+import express, { Request } from 'express';
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
-import { authenticate } from '../../src/middleware/authenticate';
+import { authenticate, getAuthenticatedUserId } from '../../src/middleware/authenticate';
 import { errorHandler } from '../../src/middleware/errorHandler';
 import { requireRole } from '../../src/middleware/requireRole';
 import { TEST_JWT_SECRET, signAuthToken } from '../helpers/auth';
@@ -109,5 +109,9 @@ describe('authenticate and requireRole middleware', () => {
     const res = await request(app).get('/unauthenticated-role-check');
 
     expect(res.status).toBe(401);
+  });
+
+  it('throws UnauthorizedError when getAuthenticatedUserId is called without req.user', () => {
+    expect(() => getAuthenticatedUserId({} as Request)).toThrow(/authentication required/i);
   });
 });
