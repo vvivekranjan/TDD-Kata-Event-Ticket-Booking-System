@@ -9,6 +9,9 @@ import { notFound } from './middleware/notFound';
 import { AuthController } from './modules/auth/auth.controller';
 import { createAuthRouter } from './modules/auth/auth.routes';
 import { AuthService } from './modules/auth/auth.service';
+import { BookingsController } from './modules/bookings/bookings.controller';
+import { createBookingsRouter } from './modules/bookings/bookings.routes';
+import { BookingsService } from './modules/bookings/bookings.service';
 import { EventsController } from './modules/events/events.controller';
 import { createEventsRouter } from './modules/events/events.routes';
 import { EventsService } from './modules/events/events.service';
@@ -41,6 +44,10 @@ export function createApp(deps: AppDeps): Express {
   const eventsService = new EventsService(deps.prisma);
   const eventsController = new EventsController(eventsService);
   app.use('/api/events', createEventsRouter(eventsController, authMiddleware));
+
+  const bookingsService = new BookingsService(deps.prisma);
+  const bookingsController = new BookingsController(bookingsService);
+  app.use('/api', createBookingsRouter(bookingsController, authMiddleware));
 
   app.use(notFound);
   app.use(errorHandler);
