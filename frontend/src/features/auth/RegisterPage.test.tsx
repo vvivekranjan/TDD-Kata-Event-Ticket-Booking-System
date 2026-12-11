@@ -25,6 +25,7 @@ describe('RegisterPage', () => {
           { status: 201 },
         ),
       ),
+      http.get(`${API_BASE_URL}/api/events`, () => HttpResponse.json([])),
     );
 
     renderApp({ initialRoute: '/register' });
@@ -40,6 +41,6 @@ describe('RegisterPage', () => {
     await user.type(screen.getByLabelText(/password/i), 'longpassword123');
     await user.click(screen.getByRole('button', { name: /create account/i }));
 
-    expect(await screen.findByRole('heading', { name: /upcoming events/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /^upcoming events$/i })).toBeInTheDocument();
   });
 });

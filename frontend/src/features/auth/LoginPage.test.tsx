@@ -33,6 +33,7 @@ describe('LoginPage', () => {
           },
         }),
       ),
+      http.get(`${API_BASE_URL}/api/events`, () => HttpResponse.json([])),
     );
 
     renderApp({ initialRoute: '/login' });
@@ -41,7 +42,7 @@ describe('LoginPage', () => {
     await user.type(screen.getByLabelText(/password/i), 'password123');
     await user.click(screen.getByRole('button', { name: /sign in/i }));
 
-    expect(await screen.findByRole('heading', { name: /upcoming events/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /^upcoming events$/i })).toBeInTheDocument();
     const stored = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) ?? '{}');
     expect(stored.token).toBe('jwt-token-123');
   });
