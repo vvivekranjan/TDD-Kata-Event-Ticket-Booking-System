@@ -37,6 +37,11 @@ describe('AppError classes', () => {
 
     expect(conflict.statusCode).toBe(409);
     expect(conflict.code).toBe('EMAIL_TAKEN');
+
+    expect(new ValidationError().message).toBe('Invalid request data');
+    expect(new UnauthorizedError().message).toBe('Authentication required');
+    expect(new NotFoundError().message).toBe('Resource not found');
+    expect(new ConflictError().message).toBe('Resource conflict');
   });
 });
 
