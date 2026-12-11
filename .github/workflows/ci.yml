@@ -52,10 +52,7 @@ jobs:
         run: npm ci
 
       - name: Run database migrations
-        run: |
-          if [ -f prisma/schema.prisma ]; then
-            npx prisma migrate deploy
-          fi
+        run: npx prisma migrate deploy
 
       - name: Lint
         run: npm run lint
